@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "test:rls": "node scripts/run-sql-test.mjs supabase/tests/rls_test.sql"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.118.0",
