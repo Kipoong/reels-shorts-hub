@@ -16,6 +16,19 @@ test('maps verdicts and drops unknown categories', async () => {
   expect(m.has('c')).toBe(false);
 });
 
+test('sends the key in a header, never in the URL', async () => {
+  let seenUrl = '';
+  let seenKey: string | null = null;
+  const fetchFn = (async (url: string, init: RequestInit) => {
+    seenUrl = url;
+    seenKey = new Headers(init.headers).get('x-goog-api-key');
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: '[]' }] } }] }));
+  }) as unknown as typeof fetch;
+  await geminiClassify([{ key: 'a', text: '' }], ['x'], { apiKey: 'AQ.secret', model: 'm', fetchFn });
+  expect(seenUrl).not.toContain('AQ.secret');
+  expect(seenKey).toBe('AQ.secret');
+});
+
 test('non-JSON reply yields empty map', async () => {
   const m = await geminiClassify([{ key: 'a', text: '' }], ['전자기기'], { apiKey: 'k', model: 'm', fetchFn: reply('죄송합니다') });
   expect(m.size).toBe(0);

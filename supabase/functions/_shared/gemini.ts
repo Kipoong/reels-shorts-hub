@@ -22,10 +22,10 @@ async function classifyChunk(
   const result = new Map<string, AiVerdict>();
   try {
     const res = await opts.fetchFn(
-      `https://generativelanguage.googleapis.com/v1beta/models/${opts.model}:generateContent?key=${opts.apiKey}`,
+      `https://generativelanguage.googleapis.com/v1beta/models/${opts.model}:generateContent`,
       {
         method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        headers: { 'content-type': 'application/json', 'x-goog-api-key': opts.apiKey },
         body: JSON.stringify({
           contents: [{ parts: [{ text: buildPrompt(entries, categoryNames) }] }],
           generationConfig: { responseMimeType: 'application/json' },
